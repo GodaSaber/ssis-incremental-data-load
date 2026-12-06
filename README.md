@@ -1,7 +1,30 @@
 # SSIS Incremental Data Load (Flat File → SQL Server)
 
-An SSIS package that loads a flat file into SQL Server **incrementally**:
-new rows are inserted, changed rows are updated, and every run is recorded in an audit table.
+## Overview
+
+This project is an **ETL pipeline built with SQL Server Integration Services (SSIS)** that loads data from a flat file (CSV) into a SQL Server table using **incremental loading**.
+
+Instead of deleting and reloading the whole table on every run, the package compares the incoming file with the data already in the database and only processes what is new or changed:
+
+- **New records** (Id not found in the destination) are **inserted**.
+- **Changed records** (Id exists but one or more columns have different values) are **updated**.
+- **Unchanged records** are **ignored**, so they cost no extra writes.
+
+Every run is recorded in an **audit table** (`dbo.audit_log`) with the package name, target table, number of rows inserted, number of rows updated, and the run date and time.
+
+### Why incremental loading?
+
+- Faster than a full reload when the data is large
+- Keeps existing data intact
+- Makes every load traceable through the audit log
+- Can be re-run safely, because running it twice with the same file doesn't duplicate rows
+
+### Technologies
+
+- SQL Server
+- SQL Server Integration Services (SSIS)
+- T-SQL
+- Visual Studio (SSDT)
 
 ## Data Flow
 
