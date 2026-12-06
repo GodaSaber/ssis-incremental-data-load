@@ -24,6 +24,16 @@ On the first run the destination table is empty, so every row goes through the *
 
 ![First run - all records inserted](docs/run1_all_records_inserted.png)
 
+### 2. Second run: one record changed in the file
+
+After changing one record in the source file and running the package again, only that row goes through the **Lookup Match Output** and the **Conditional Split** (Updated Records). Exactly one record is updated.
+
+![Second run - one record updated](docs/run2_one_record_updated.png)
+
+### Audit log
+
+Each run is recorded in `dbo.audit_log`:
+
 ## Tables
 
 | Table | Purpose |
