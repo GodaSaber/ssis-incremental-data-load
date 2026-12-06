@@ -1,1 +1,0 @@
-# ssis-incremental-data-load
