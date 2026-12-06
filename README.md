@@ -33,6 +33,7 @@ After changing one record in the source file and running the package again, only
 ### Audit log
 
 Each run is recorded in `dbo.audit_log`:
+
 ![Audit log](docs/Audit_log.png)
 
 ## Tables
