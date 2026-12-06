@@ -88,6 +88,6 @@ Each run is recorded in `dbo.audit_log`:
 ```
 ├── ssis/     # SSIS project (.dtsx, .dtproj, .sln)
 ├── sql/      # T-SQL used in the Execute SQL Tasks
-├── data/     # Sample (fake) input data
+├── data/     # input data
 └── docs/     # Screenshots
 ```
