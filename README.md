@@ -1,0 +1,47 @@
+# SSIS Incremental Data Load (Flat File → SQL Server)
+
+An SSIS package that loads a flat file into SQL Server **incrementally**:
+new rows are inserted, changed rows are updated, and every run is recorded in an audit table.
+
+## Data Flow
+
+![Data flow](docs/data_flow.png)
+
+## How it works
+
+1. **Execute SQL Task (setup)** – creates `audit_log` and `Emails` if missing, and recreates the staging table `ZZ_Email_Updated`. See [`sql/01_setup.sql`](sql/01_setup.sql).
+2. **Data Flow Task**
+   - **Flat File Source** reads the input file.
+   - **Lookup** matches incoming rows to `dbo.Emails` on `Id`.
+     - **No match** → **Row Count** (stores inserted count in a variable) → **OLE DB Destination** (`dbo.Emails`).
+     - **Match** → **Conditional Split** (only rows where a column actually changed) → **OLE DB Destination 1** (`dbo.ZZ_Email_Updated`).
+3. **Execute SQL Task (update + audit)** – updates `Emails` from the staging table, then writes inserted/updated counts to `audit_log`. See [`sql/02_update_and_audit.sql`](sql/02_update_and_audit.sql).
+
+## Tables
+
+| Table | Purpose |
+|---|---|
+| `dbo.Emails` | Destination table |
+| `dbo.ZZ_Email_Updated` | Staging table for changed rows (recreated each run) |
+| `dbo.audit_log` | Per-run record of rows inserted / updated |
+
+## Setup
+
+1. Create a SQL Server database and update the OLE DB connection manager.
+2. Point the Flat File connection to your file (see [`data/emails_sample.csv`](data/emails_sample.csv)).
+3. Create package variable `User::RowCountInserted` (Int32) and map it in the Row Count transformation and as parameter 0 of the final Execute SQL Task.
+4. Run the package in Visual Studio (SSDT) or deploy to the SSIS Catalog.
+
+## Requirements
+
+- SQL Server + SQL Server Integration Services
+- Visual Studio with SQL Server Data Tools (SSDT)
+
+## Project structure
+
+```
+├── ssis/     # SSIS project (.dtsx, .dtproj, .sln)
+├── sql/      # T-SQL used in the Execute SQL Tasks
+├── data/     # Sample (fake) input data
+└── docs/     # Screenshots
+```

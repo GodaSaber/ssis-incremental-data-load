@@ -1,0 +1,13 @@
+# Visual Studio / SSDT
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.dtproj.user
+*.database
+# Logs / local files
+*.log
+*.bak
+# Real data (keep only fake samples in /data)
+data/*real*
