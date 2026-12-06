@@ -16,6 +16,13 @@ new rows are inserted, changed rows are updated, and every run is recorded in an
      - **No match** → **Row Count** (stores inserted count in a variable) → **OLE DB Destination** (`dbo.Emails`).
      - **Match** → **Conditional Split** (only rows where a column actually changed) → **OLE DB Destination 1** (`dbo.ZZ_Email_Updated`).
 3. **Execute SQL Task (update + audit)** – updates `Emails` from the staging table, then writes inserted/updated counts to `audit_log`. See [`sql/02_update_and_audit.sql`](sql/02_update_and_audit.sql).
+## Package Execution Results
+
+### 1. First run: all records inserted
+
+On the first run the destination table is empty, so every row goes through the **Lookup No Match Output** and is inserted into `dbo.Emails`.
+
+![First run - all records inserted](docs/run1_all_records_inserted.png)
 
 ## Tables
 
