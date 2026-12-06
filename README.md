@@ -44,6 +44,10 @@ Each run is recorded in `dbo.audit_log`:
 | `dbo.ZZ_Email_Updated` | Staging table for changed rows (recreated each run) |
 | `dbo.audit_log` | Per-run record of rows inserted / updated |
 
+### All tables
+
+![All tables](docs/All_tables.png)
+
 ## Setup
 
 1. Create a SQL Server database and update the OLE DB connection manager.
