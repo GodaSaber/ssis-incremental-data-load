@@ -74,7 +74,7 @@ Each run is recorded in `dbo.audit_log`:
 ## Setup
 
 1. Create a SQL Server database and update the OLE DB connection manager.
-2. Point the Flat File connection to your file (see [`data/emails_sample.csv`](data/emails_sample.csv)).
+2. Point the Flat File connection to your file (see [`data/emails_sample.csv`](data/Emails.csv)).
 3. Create package variable `User::RowCountInserted` (Int32) and map it in the Row Count transformation and as parameter 0 of the final Execute SQL Task.
 4. Run the package in Visual Studio (SSDT) or deploy to the SSIS Catalog.
 
